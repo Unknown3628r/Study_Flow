@@ -67,6 +67,9 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json({'rows':rows,'engine':engine})
         except Exception as e: return self.send_json({'error':str(e)},400)
 
-if __name__=='__main__':
-    print('StudyFlow running at http://127.0.0.1:8765',flush=True)
-    ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()
+if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 8765))
+    host = '0.0.0.0' if 'PORT' in os.environ else '127.0.0.1'
+    print(f'StudyFlow running on port {port}', flush=True)
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
+    
